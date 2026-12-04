@@ -1,8 +1,9 @@
 #include "chip8.h"
 #include "display.h"
-#include <SDL2/SDL.h>  
-#include <stdint.h>    
-#include <stdio.h>     
+#include <SDL2/SDL.h>
+#include <stdint.h>
+#include <stdio.h>
+#include "audio.h"
 
 int main(int argc , char *argv[]){
 
@@ -18,7 +19,13 @@ int main(int argc , char *argv[]){
         return 1;
     }
 
+    if (audio_init() != 0)
+    {
+        printf("Audio initialization failed\n");
+    }
+
     if(!load_rom(&chip, argv[1])){
+        audio_close();
         display_close();
         return 1;
     }
@@ -53,11 +60,12 @@ int main(int argc , char *argv[]){
                 uint16_t instruction = chip8_fetch(&chip);
 
                 decoder(&chip, instruction);
-                
+
             }
 
             cpu_accumulator -= 1.0f;
         }
+        
 
         // 60 Hz timers
         timer_accumulator += elapsed * 60.0f / 1000.0f;
@@ -72,12 +80,13 @@ int main(int argc , char *argv[]){
 
             timer_accumulator -= 1.0f;
         }
+        audio_set_enabled(chip.sound_timer > 0);
 
         display_update(&chip);
 
         SDL_Delay(1);
     }
-
+    audio_close();
     display_close();
 
     return 0;

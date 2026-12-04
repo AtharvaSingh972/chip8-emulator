@@ -1,6 +1,6 @@
 #include "display.h"
 #include <SDL2/SDL.h>
-#include <stdio.h>    
+#include <stdio.h>
 
 #define SCALE 10
 
@@ -8,7 +8,7 @@ static SDL_Window *window = NULL;
 static SDL_Renderer *renderer = NULL;
 
 int display_init(void){
-    if(SDL_Init(SDL_INIT_VIDEO) < 0){
+    if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0){
             printf("SDL initialization failed: %s\n", SDL_GetError());
             return 0;
     }
@@ -21,7 +21,7 @@ int display_init(void){
         return 0;
     }
 
-    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 
     if(renderer == NULL){
         printf("renderer creation failed: %s\n",SDL_GetError());
@@ -31,8 +31,8 @@ int display_init(void){
         return 0;
     }
 
-    return 1;    
-    
+    return 1;
+
 }
 
 void display_update(Chip8 *chip){
