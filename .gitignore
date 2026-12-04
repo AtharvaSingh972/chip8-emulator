@@ -1,10 +1,14 @@
-chip8
-src/chip8
+
+/chip8
 *.o
 
-# ROMs: not redistributed, see roms/README.md
-roms/**/*.ch8
-!roms/README.mdPONG.ch8
+/skills/system/run-workflow/
 
-rom/*
-!rom/README.md
+
+/*.ch8
+/rom/*.ch8
+/roms/**/*.ch8
+
+
+!/rom/README.md
+!/roms/README.md
